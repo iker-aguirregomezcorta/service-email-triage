@@ -107,7 +107,12 @@
     },
     "cost_in_reviews": 98
   },
-  "perfect_reader_sent_to_review": 0.84,
+  "tickets_by_work": {
+    "automatic": 0.02,
+    "quick_confirm": 0.3,
+    "full_review": 0.68
+  },
+  "perfect_reader_sent_to_review": 0.28,
   "mandatory_rules_fired": {
     "Warranty ended N days ago": 1,
     "Priority customer": 3,

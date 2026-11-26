@@ -9,11 +9,13 @@
 | AI alone | 42% | 35% (26%-44%) | 37 (27-46) | 1 / 34 / 9 | 247 |
 | AI + verification | 43% | 66% (57%-75%) | 22 (14-30) | 0 / 21 / 3 | 159 |
 | + second opinion (cost rule) | 43% | 98% (95%-100%) | 0 (0-0) | 0 / 0 / 0 | 98 |
-| + mandatory review rules | 43% | 98% (95%-100%) | 0 (0-0) | 0 / 0 / 0 | 98 |
+| + mandatory review rules (final) | 43% | 98% (95%-100%) | 0 (0-0) | 0 / 0 / 0 | 98 |
 
 *Silent error: a ticket with a wrong priority, team or warranty status that is not sent to a person.* *Cost: reviews done + price of the silent errors (policy in config/review_policy.csv); reviewing everything costs 100.*
 
-Mandatory rules that fired: {'Warranty ended N days ago': 1, 'Priority customer': 3, 'Safety words in the email': 1, 'Warranty ends in N days': 3}. If the AI had read every email right, the policy would still send 84% of tickets to a person (the classifier's own doubt plus the mandatory rules).
+**Work per ticket with the final setup:** automatic 2% · quick confirm 30% · full review 68% (quick confirm: only the second opinion asks for a look at category and impact; full review: information missing, data that does not match the ERP, an identifier the AI invented, or a mandatory rule).
+
+Mandatory rules that fired: {'Warranty ended N days ago': 1, 'Priority customer': 3, 'Safety words in the email': 1, 'Warranty ends in N days': 3}. If the AI read every email right, 28% of tickets would still need a person (missing information, data that does not match the ERP, mandatory rules).
 
 ## Invented identifiers
 
