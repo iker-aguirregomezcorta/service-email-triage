@@ -1,0 +1,60 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      ml:
+        description: "Also train the classifier and run the ML quality gates (about 25 minutes)"
+        type: boolean
+        default: false
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit, integration and data tests (ML gates are skipped without PyTorch)
+        run: python -m pytest -q
+
+  ml-quality-gates:
+    if: github.event_name == 'workflow_dispatch' && inputs.ml
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: |
+          pip install -r requirements.txt
+          pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-ml.txt
+      - name: Train the classifier (logged to MLflow)
+        run: python -m evaluation.train_classifier
+      - name: All tests, including the ML quality gates
+        run: python -m pytest -q
+      - name: End-to-end evaluation from the cached AI answers
+        run: python -m evaluation.evaluate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evaluation
+          path: |
+            reports/
+            mlflow.db
