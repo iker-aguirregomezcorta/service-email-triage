@@ -1,0 +1,8 @@
+# Machine-learning extras: second-opinion classifier, manual search with embeddings,
+# local LLM with transformers, experiment tracking. Exact versions this project was tested with.
+# CPU-only PyTorch is enough. On Windows/macOS `pip install torch` gives a CPU build;
+# on Linux use: pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+torch==2.15.0
+transformers==5.24.1
+mlflow==3.18.0

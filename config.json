@@ -1,0 +1,26 @@
+{
+  "ai": {
+    "provider": "demo",
+    "ollama": {
+      "model": "qwen2.5:7b",
+      "base_url": "http://localhost:11434"
+    },
+    "anthropic": {
+      "model": "claude-haiku-5-5",
+      "api_key_env": "ANTHROPIC_API_KEY"
+    },
+    "openai": {
+      "model": "set-your-model-name",
+      "base_url": "https://api.openai.com/v1",
+      "api_key_env": "OPENAI_API_KEY"
+    },
+    "transformers": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct"
+    }
+  },
+  "output_dir": "output",
+  "ml": {
+    "second_opinion": true,
+    "manual_search": true
+  }
+}

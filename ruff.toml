@@ -1,0 +1,11 @@
+line-length = 140
+target-version = "py311"
+extend-exclude = ["output", "models", "mlruns"]
+
+[lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["E701", "E702", "E741", "B008", "B905"]   # one-line properties, short loop names, FastAPI File() defaults
+
+[lint.per-file-ignores]
+"tools/phrases.py" = ["E501"]      # sentences of the synthetic emails, kept whole for reading
+"app/reply.py" = ["E501"]          # customer-facing sentences, kept whole for reading

@@ -1,0 +1,29 @@
+language,keyword,match,reason
+en,injur,prefix,Someone may be hurt
+en,fire,word,Fire
+en,smoke,prefix,Smoke or burning
+en,burn,prefix,Smoke or burning
+en,explo,prefix,Explosion or burst
+en,burst,prefix,Explosion or burst
+en,electric shock,word,Electrical hazard
+en,accident,prefix,Accident
+es,herid,prefix,Someone may be hurt
+es,lesion,prefix,Someone may be hurt
+es,incendio,prefix,Fire
+es,fuego,word,Fire
+es,humo,word,Smoke or burning
+es,quemad,prefix,Smoke or burning
+es,explot,prefix,Explosion or burst
+es,explosion,prefix,Explosion or burst
+es,reventad,prefix,Explosion or burst
+es,descarga electrica,word,Electrical hazard
+es,accidente,prefix,Accident
+eu,zauri,prefix,Someone may be hurt
+eu,sute,prefix,Fire
+eu,su hartu,prefix,Fire
+eu,kea,word,Smoke or burning
+eu,erretzen,word,Smoke or burning
+eu,erre da,word,Smoke or burning
+eu,lehert,prefix,Explosion or burst
+eu,deskarga elektriko,prefix,Electrical hazard
+eu,istripu,prefix,Accident

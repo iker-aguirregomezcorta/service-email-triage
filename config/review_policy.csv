@@ -1,0 +1,8 @@
+parameter,value,unit,meaning,why this default
+cost_review,1,reviews,One person checking one ticket (about 2-3 minutes),The unit. Every other cost is expressed as a number of reviews
+cost_under_priority,20,reviews,The ticket gets a slower priority than it should (e.g. a stopped line treated as P3),Own estimate: a stopped line waits hours longer than its SLA. Policy value for the service manager. Sensitivity 5-50 in reports/
+cost_over_priority,3,reviews,The ticket gets a faster priority than it should (e.g. a P3 handled as P1),Own estimate: an engineer is pulled from other work for a while. Sensitivity 1-10 in reports/
+cost_wrong_team,10,reviews,The ticket goes to the wrong team and has to be handed over,Industry data: a field visit costs about 9x a first-level contact (MetricNet/HDI); tickets bounce between teams 3.94 times on average (Shao et al. 2008)
+warranty_edge_days,30,days,Review if the warranty ends in fewer than N days or ended fewer than N days ago,Warranty is counted in months; one month is the smallest unit where the failure date (not the email date) can change the answer
+repeat_failures,3,tickets,Review if this serial has N tickets (including this one) within the window,Two failures can be chance; a third suggests the root cause was not fixed and an engineer should look at the history
+repeat_window_days,90,days,Window for repeat_failures,One quarter: long enough to see a pattern; short enough that it is still the same problem

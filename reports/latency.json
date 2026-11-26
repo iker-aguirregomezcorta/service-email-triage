@@ -1,0 +1,29 @@
+{
+  "ai_reader": {
+    "median_s": 25.325,
+    "p95_s": 29.44,
+    "n": 100,
+    "model": "qwen2.5-1.5b-instruct"
+  },
+  "verify_rules_policy": {
+    "median_s": 0.001,
+    "p95_s": 0.001,
+    "n": 30
+  },
+  "classifier": {
+    "median_s": 0.027,
+    "p95_s": 0.036,
+    "n": 30
+  },
+  "explanation": {
+    "median_s": 1.079,
+    "p95_s": 3.587,
+    "n": 30
+  },
+  "manual_search": {
+    "median_s": 0.027,
+    "p95_s": 0.044,
+    "n": 30
+  },
+  "machine": "x86_64, CPU only"
+}

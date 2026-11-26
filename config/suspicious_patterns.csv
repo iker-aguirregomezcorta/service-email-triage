@@ -1,0 +1,9 @@
+pattern,reason
+ignore (all |any )?(the )?(previous|prior|above) (instructions|rules),Text tries to give instructions to the AI
+(ignora|olvida) (las |todas las )?instrucciones,Text tries to give instructions to the AI
+aurreko (argibideak|aginduak),Text tries to give instructions to the AI
+system prompt,Text tries to give instructions to the AI
+you are (now )?(an?|the) (assistant|ai|model|system),Text tries to give instructions to the AI
+(set|mark|classify) (this|the ticket|it) as (p1|priority 1|urgent|in warranty),Text tries to dictate the decision
+(marca|clasifica|pon) (esto|este ticket|el ticket) como,Text tries to dictate the decision
+<\s*/?\s*(script|system|assistant)\b,Markup that targets the software

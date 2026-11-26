@@ -1,0 +1,908 @@
+{
+  "llm": "qwen2.5-1.5b-instruct",
+  "test_emails": 100,
+  "second_opinion": true,
+  "ai_failed_to_answer": 0,
+  "field_accuracy": {
+    "customer_company": 0.96,
+    "contact_name": 1.0,
+    "contact_phone": 0.59,
+    "product_model": 0.71,
+    "serial_number": 0.93,
+    "issue_category": 0.65,
+    "issue_summary": 0.02,
+    "production_impact": 0.42,
+    "site_location": 0.57,
+    "order_reference": 0.94
+  },
+  "identifiers_invented_by_ai": 52,
+  "identifiers_invented_reaching_rules": {
+    "ai_only": 52,
+    "with_verification": 0
+  },
+  "policy": {
+    "cost_review": 1,
+    "cost_under_priority": 20,
+    "cost_over_priority": 3,
+    "cost_wrong_team": 10,
+    "warranty_edge_days": 30
+  },
+  "ai_only": {
+    "decisions_correct": 0.42,
+    "sent_to_review": 0.35,
+    "sent_to_review_ci95": [
+      0.26,
+      0.44
+    ],
+    "silent_errors": 37,
+    "silent_errors_ci95": [
+      27,
+      46
+    ],
+    "silent_errors_by_kind": {
+      "under_priority": 1,
+      "over_priority": 34,
+      "wrong_team": 9,
+      "warranty": 0
+    },
+    "cost_in_reviews": 247
+  },
+  "ai_verified": {
+    "decisions_correct": 0.43,
+    "sent_to_review": 0.66,
+    "sent_to_review_ci95": [
+      0.57,
+      0.75
+    ],
+    "silent_errors": 22,
+    "silent_errors_ci95": [
+      14,
+      30
+    ],
+    "silent_errors_by_kind": {
+      "under_priority": 0,
+      "over_priority": 21,
+      "wrong_team": 3,
+      "warranty": 0
+    },
+    "cost_in_reviews": 159
+  },
+  "ai_verified_second_opinion": {
+    "decisions_correct": 0.43,
+    "sent_to_review": 0.98,
+    "sent_to_review_ci95": [
+      0.95,
+      1.0
+    ],
+    "silent_errors": 0,
+    "silent_errors_ci95": [
+      0,
+      0
+    ],
+    "silent_errors_by_kind": {
+      "under_priority": 0,
+      "over_priority": 0,
+      "wrong_team": 0,
+      "warranty": 0
+    },
+    "cost_in_reviews": 98
+  },
+  "full_policy": {
+    "decisions_correct": 0.43,
+    "sent_to_review": 0.98,
+    "sent_to_review_ci95": [
+      0.95,
+      1.0
+    ],
+    "silent_errors": 0,
+    "silent_errors_ci95": [
+      0,
+      0
+    ],
+    "silent_errors_by_kind": {
+      "under_priority": 0,
+      "over_priority": 0,
+      "wrong_team": 0,
+      "warranty": 0
+    },
+    "cost_in_reviews": 98
+  },
+  "perfect_reader_sent_to_review": 0.84,
+  "mandatory_rules_fired": {
+    "Warranty ended N days ago": 1,
+    "Priority customer": 3,
+    "Safety words in the email": 1,
+    "Warranty ends in N days": 3
+  },
+  "review_everything_cost": 100,
+  "sensitivity": {
+    "grid": [
+      {
+        "under": 5,
+        "over": 1,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.89,
+          "silent_errors": 5,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 5,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 94
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 104
+        }
+      },
+      {
+        "under": 5,
+        "over": 3,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.96,
+          "silent_errors": 0,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 0,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 96
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 122
+        }
+      },
+      {
+        "under": 5,
+        "over": 5,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.97,
+          "silent_errors": 0,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 0,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 97
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 140
+        }
+      },
+      {
+        "under": 5,
+        "over": 10,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.97,
+          "silent_errors": 0,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 0,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 97
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 185
+        }
+      },
+      {
+        "under": 10,
+        "over": 1,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.9,
+          "silent_errors": 5,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 5,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 95
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 104
+        }
+      },
+      {
+        "under": 10,
+        "over": 3,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.97,
+          "silent_errors": 0,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 0,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 97
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 122
+        }
+      },
+      {
+        "under": 10,
+        "over": 5,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.98,
+          "silent_errors": 0,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 0,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 98
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 140
+        }
+      },
+      {
+        "under": 10,
+        "over": 10,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.98,
+          "silent_errors": 0,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 0,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 98
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 185
+        }
+      },
+      {
+        "under": 20,
+        "over": 1,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.91,
+          "silent_errors": 5,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 5,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 96
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 104
+        }
+      },
+      {
+        "under": 20,
+        "over": 3,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.98,
+          "silent_errors": 0,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 0,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 98
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 122
+        }
+      },
+      {
+        "under": 20,
+        "over": 5,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.99,
+          "silent_errors": 0,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 0,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 99
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 140
+        }
+      },
+      {
+        "under": 20,
+        "over": 10,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.99,
+          "silent_errors": 0,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 0,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 99
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 185
+        }
+      },
+      {
+        "under": 35,
+        "over": 1,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.91,
+          "silent_errors": 5,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 5,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 96
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 104
+        }
+      },
+      {
+        "under": 35,
+        "over": 3,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.98,
+          "silent_errors": 0,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 0,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 98
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 122
+        }
+      },
+      {
+        "under": 35,
+        "over": 5,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.99,
+          "silent_errors": 0,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 0,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 99
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 140
+        }
+      },
+      {
+        "under": 35,
+        "over": 10,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.99,
+          "silent_errors": 0,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 0,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 99
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 185
+        }
+      },
+      {
+        "under": 50,
+        "over": 1,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.91,
+          "silent_errors": 5,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 5,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 96
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 104
+        }
+      },
+      {
+        "under": 50,
+        "over": 3,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.98,
+          "silent_errors": 0,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 0,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 98
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 122
+        }
+      },
+      {
+        "under": 50,
+        "over": 5,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.99,
+          "silent_errors": 0,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 0,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 99
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 140
+        }
+      },
+      {
+        "under": 50,
+        "over": 10,
+        "team": 10,
+        "cost_rule": {
+          "sent_to_review": 0.99,
+          "silent_errors": 0,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 0,
+            "wrong_team": 0,
+            "warranty": 0
+          },
+          "cost_in_reviews": 99
+        },
+        "old_0.70_rule": {
+          "sent_to_review": 0.85,
+          "silent_errors": 10,
+          "silent_errors_by_kind": {
+            "under_priority": 0,
+            "over_priority": 9,
+            "wrong_team": 1,
+            "warranty": 0
+          },
+          "cost_in_reviews": 185
+        }
+      }
+    ],
+    "uniform_costs": [
+      {
+        "error_cost": 3,
+        "confidence_needed": 0.667,
+        "sent_to_review": 0.95,
+        "silent_errors": 1,
+        "silent_errors_by_kind": {
+          "under_priority": 0,
+          "over_priority": 0,
+          "wrong_team": 1,
+          "warranty": 0
+        },
+        "cost_in_reviews": 98
+      },
+      {
+        "error_cost": 5,
+        "confidence_needed": 0.8,
+        "sent_to_review": 0.97,
+        "silent_errors": 0,
+        "silent_errors_by_kind": {
+          "under_priority": 0,
+          "over_priority": 0,
+          "wrong_team": 0,
+          "warranty": 0
+        },
+        "cost_in_reviews": 97
+      },
+      {
+        "error_cost": 10,
+        "confidence_needed": 0.9,
+        "sent_to_review": 0.98,
+        "silent_errors": 0,
+        "silent_errors_by_kind": {
+          "under_priority": 0,
+          "over_priority": 0,
+          "wrong_team": 0,
+          "warranty": 0
+        },
+        "cost_in_reviews": 98
+      },
+      {
+        "error_cost": 20,
+        "confidence_needed": 0.95,
+        "sent_to_review": 0.99,
+        "silent_errors": 0,
+        "silent_errors_by_kind": {
+          "under_priority": 0,
+          "over_priority": 0,
+          "wrong_team": 0,
+          "warranty": 0
+        },
+        "cost_in_reviews": 99
+      }
+    ]
+  },
+  "manual_search": {
+    "technical_emails": 62,
+    "right_section_first": 0.532,
+    "right_section_in_top_3": 0.871,
+    "in_top_3_by_language": {
+      "en": 0.879,
+      "es": 0.778,
+      "eu": 1.0
+    },
+    "method": "e5 embeddings"
+  },
+  "classifier": {
+    "tfidf-logreg": {
+      "category_accuracy": 0.36,
+      "category_macro_f1": 0.2706,
+      "category_accuracy_en": 0.3617,
+      "category_accuracy_es": 0.3429,
+      "category_accuracy_eu": 0.3889,
+      "impact_accuracy": 0.67,
+      "impact_macro_f1": 0.4071,
+      "impact_accuracy_en": 0.5957,
+      "impact_accuracy_es": 0.7429,
+      "impact_accuracy_eu": 0.7222,
+      "category_accuracy_body_only": 0.36,
+      "impact_accuracy_body_only": 0.65
+    },
+    "e5-frozen-logreg": {
+      "category_accuracy": 0.5,
+      "category_macro_f1": 0.48,
+      "category_accuracy_en": 0.5106,
+      "category_accuracy_es": 0.5143,
+      "category_accuracy_eu": 0.4444,
+      "impact_accuracy": 0.63,
+      "impact_macro_f1": 0.4135,
+      "impact_accuracy_en": 0.5745,
+      "impact_accuracy_es": 0.7143,
+      "impact_accuracy_eu": 0.6111,
+      "category_accuracy_body_only": 0.45,
+      "impact_accuracy_body_only": 0.63
+    },
+    "e5-finetuned": {
+      "category_accuracy": 0.66,
+      "category_macro_f1": 0.6225,
+      "category_accuracy_en": 0.7021,
+      "category_accuracy_es": 0.5143,
+      "category_accuracy_eu": 0.8333,
+      "impact_accuracy": 0.71,
+      "impact_macro_f1": 0.5327,
+      "impact_accuracy_en": 0.6596,
+      "impact_accuracy_es": 0.7714,
+      "impact_accuracy_eu": 0.7222,
+      "category_accuracy_body_only": 0.64,
+      "impact_accuracy_body_only": 0.66,
+      "category_accuracy_ci95_low": 0.57,
+      "category_accuracy_ci95_high": 0.75,
+      "category_ece_raw": 0.1771,
+      "category_ece_calibrated": 0.2134,
+      "impact_accuracy_ci95_low": 0.62,
+      "impact_accuracy_ci95_high": 0.8,
+      "impact_ece_raw": 0.1223,
+      "impact_ece_calibrated": 0.1129,
+      "seed": 7,
+      "category_accuracy_mean": 0.622,
+      "impact_accuracy_mean": 0.708,
+      "category_accuracy_body_only_mean": 0.612,
+      "category_accuracy_sd": 0.082,
+      "impact_accuracy_sd": 0.0228,
+      "category_accuracy_body_only_sd": 0.0676
+    },
+    "e5-finetuned-seeds": [
+      {
+        "seed": 7,
+        "val_score": 0.63515,
+        "category_accuracy": 0.66,
+        "category_macro_f1": 0.6225,
+        "category_accuracy_en": 0.7021,
+        "category_accuracy_es": 0.5143,
+        "category_accuracy_eu": 0.8333,
+        "impact_accuracy": 0.71,
+        "impact_macro_f1": 0.5327,
+        "impact_accuracy_en": 0.6596,
+        "impact_accuracy_es": 0.7714,
+        "impact_accuracy_eu": 0.7222,
+        "category_accuracy_body_only": 0.64,
+        "impact_accuracy_body_only": 0.66,
+        "category_accuracy_ci95_low": 0.57,
+        "category_accuracy_ci95_high": 0.75,
+        "category_ece_raw": 0.1771,
+        "category_ece_calibrated": 0.2134,
+        "impact_accuracy_ci95_low": 0.62,
+        "impact_accuracy_ci95_high": 0.8,
+        "impact_ece_raw": 0.1223,
+        "impact_ece_calibrated": 0.1129
+      },
+      {
+        "seed": 11,
+        "val_score": 0.6148499999999999,
+        "category_accuracy": 0.54,
+        "category_macro_f1": 0.4905,
+        "category_accuracy_en": 0.6809,
+        "category_accuracy_es": 0.4571,
+        "category_accuracy_eu": 0.3333,
+        "impact_accuracy": 0.68,
+        "impact_macro_f1": 0.4601,
+        "impact_accuracy_en": 0.5745,
+        "impact_accuracy_es": 0.8,
+        "impact_accuracy_eu": 0.7222,
+        "category_accuracy_body_only": 0.53,
+        "impact_accuracy_body_only": 0.68,
+        "category_accuracy_ci95_low": 0.44,
+        "category_accuracy_ci95_high": 0.63,
+        "category_ece_raw": 0.1533,
+        "category_ece_calibrated": 0.2162,
+        "impact_accuracy_ci95_low": 0.59,
+        "impact_accuracy_ci95_high": 0.77,
+        "impact_ece_raw": 0.1816,
+        "impact_ece_calibrated": 0.1557
+      },
+      {
+        "seed": 23,
+        "val_score": 0.6149,
+        "category_accuracy": 0.73,
+        "category_macro_f1": 0.7222,
+        "category_accuracy_en": 0.7021,
+        "category_accuracy_es": 0.7714,
+        "category_accuracy_eu": 0.7222,
+        "impact_accuracy": 0.73,
+        "impact_macro_f1": 0.5725,
+        "impact_accuracy_en": 0.617,
+        "impact_accuracy_es": 0.8286,
+        "impact_accuracy_eu": 0.8333,
+        "category_accuracy_body_only": 0.68,
+        "impact_accuracy_body_only": 0.64,
+        "category_accuracy_ci95_low": 0.64,
+        "category_accuracy_ci95_high": 0.81,
+        "category_ece_raw": 0.1087,
+        "category_ece_calibrated": 0.1041,
+        "impact_accuracy_ci95_low": 0.64,
+        "impact_accuracy_ci95_high": 0.81,
+        "impact_ece_raw": 0.1119,
+        "impact_ece_calibrated": 0.1581
+      },
+      {
+        "seed": 42,
+        "val_score": 0.6148499999999999,
+        "category_accuracy": 0.54,
+        "category_macro_f1": 0.445,
+        "category_accuracy_en": 0.5532,
+        "category_accuracy_es": 0.4286,
+        "category_accuracy_eu": 0.7222,
+        "impact_accuracy": 0.69,
+        "impact_macro_f1": 0.5055,
+        "impact_accuracy_en": 0.617,
+        "impact_accuracy_es": 0.7714,
+        "impact_accuracy_eu": 0.7222,
+        "category_accuracy_body_only": 0.55,
+        "impact_accuracy_body_only": 0.66,
+        "category_accuracy_ci95_low": 0.44,
+        "category_accuracy_ci95_high": 0.64,
+        "category_ece_raw": 0.1776,
+        "category_ece_calibrated": 0.237,
+        "impact_accuracy_ci95_low": 0.59,
+        "impact_accuracy_ci95_high": 0.78,
+        "impact_ece_raw": 0.1359,
+        "impact_ece_calibrated": 0.1266
+      },
+      {
+        "seed": 99,
+        "val_score": 0.63515,
+        "category_accuracy": 0.64,
+        "category_macro_f1": 0.5345,
+        "category_accuracy_en": 0.7021,
+        "category_accuracy_es": 0.5143,
+        "category_accuracy_eu": 0.7222,
+        "impact_accuracy": 0.73,
+        "impact_macro_f1": 0.4992,
+        "impact_accuracy_en": 0.6383,
+        "impact_accuracy_es": 0.8286,
+        "impact_accuracy_eu": 0.7778,
+        "category_accuracy_body_only": 0.66,
+        "impact_accuracy_body_only": 0.71,
+        "category_accuracy_ci95_low": 0.55,
+        "category_accuracy_ci95_high": 0.73,
+        "category_ece_raw": 0.125,
+        "category_ece_calibrated": 0.1802,
+        "impact_accuracy_ci95_low": 0.64,
+        "impact_accuracy_ci95_high": 0.81,
+        "impact_ece_raw": 0.1551,
+        "impact_ece_calibrated": 0.1211
+      }
+    ]
+  }
+}
