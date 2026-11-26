@@ -15,7 +15,7 @@ Questions it answers:
      the business costs change (sensitivity analysis)?
   5. Does the manual search find the right section?
 
-Writes reports/results.json and reports/results.md.
+Writes reports/results.json and reports/results.md (reports/results-<llm>.* for any other reader).
 """
 from __future__ import annotations
 
@@ -149,6 +149,7 @@ def compute(llm: str, use_classifier: bool = True, manual_search: bool = True) -
     fields_ok = {k: 0 for k, _ in FIELDS}
     invented = invented_reaching_rules = failed = 0
     systems = {"ai_only": [], "ai_verified": [], "ai_verified_second_opinion": [], "full_policy": []}
+    tiers = {"automatic": 0, "quick_confirm": 0, "full_review": 0}
     cases = []                      # what the sensitivity analysis needs for each email
     perfect = []
     for n, r in enumerate(rows):
@@ -159,17 +160,16 @@ def compute(llm: str, use_classifier: bool = True, manual_search: bool = True) -
         dt = decide(vt, erp, received, TODAY)
         oracle = outcome(dt)
         if dists:                             # what the policy would do if the AI had read everything right
-            ct = pol.expected_cost(vt.value("issue_category") or "other", vt.value("production_impact") or "none",
-                                   dt.service_contract, *dists[n])
             mt, _ = pol.mandatory(email_text, dt.sale.customer_company if dt.sale else vt.value("customer_company"),
                                   None, dt.warranty_until, TODAY)
-            perfect.append(int(dt.needs_review or pol.needs_review(ct) or bool(mt)))
+            perfect.append(int(dt.needs_review or bool(mt)))   # a perfect reader is never wrong: only rules remain
         raw = cache[r["id"]]["extraction"]
         if raw is None:                       # the AI returned nothing usable: the ticket goes to a person
             failed += 1
             for s_ in systems:
                 systems[s_].append({"errors": ["no_answer"], "review": True})
             cases.append(None)
+            tiers["full_review"] += 1
             continue
         ext = Extraction.model_validate(raw)
         for k, _ in FIELDS:
@@ -190,6 +190,9 @@ def compute(llm: str, use_classifier: bool = True, manual_search: bool = True) -
         mand, _ = pol.mandatory(email_text, d1.sale.customer_company if d1.sale else v.value("customer_company"),
                                 None, d1.warranty_until, TODAY)
         top = (max(dists[n][0].items(), key=lambda x: x[1]), max(dists[n][1].items(), key=lambda x: x[1])) if dists else None
+        full = d1.needs_review or bool(mand)          # a person must look closely
+        second = pol.needs_review(cost)               # only the second opinion asks for a look
+        tiers["full_review" if full else "quick_confirm" if second else "automatic"] += 1
         cases.append({"errors": e1, "base_review": d1.needs_review, "mandatory": bool(mand),
                       "ai": (ai_cat, ai_imp, d1.service_contract), "dist": dists[n] if dists else None, "top": top,
                       "mandatory_reasons": mand})
@@ -207,6 +210,7 @@ def compute(llm: str, use_classifier: bool = True, manual_search: bool = True) -
                                                      "cost_wrong_team", "warranty_edge_days")}}
     for s_, rs in systems.items():
         res[s_] = summarise(rs, pol)
+    res["tickets_by_work"] = {k: round(v / n, 3) for k, v in tiers.items()}
     if perfect:
         res["perfect_reader_sent_to_review"] = round(sum(perfect) / len(perfect), 3)
     fired: dict[str, int] = {}
@@ -261,9 +265,10 @@ def main():
                                                       if isinstance(v, (int, float))}}
         mlflow.log_metrics(flat)
         out = ROOT / "reports"
-        (out / "results.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
-        (out / "results.md").write_text(markdown(res), encoding="utf-8")
-        mlflow.log_artifact(str(out / "results.md"))
+        stem = "results" if a.llm == ap.get_default("llm") else f"results-{a.llm}"
+        (out / f"{stem}.json").write_text(json.dumps(res, indent=2), encoding="utf-8")
+        (out / f"{stem}.md").write_text(markdown(res), encoding="utf-8")
+        mlflow.log_artifact(str(out / f"{stem}.md"))
     print(markdown(res))
 
 
@@ -278,7 +283,7 @@ def markdown(r: dict) -> str:
          "| Under / over / team | Cost in reviews |", "|---|---|---|---|---|---|"]
     names = {"ai_only": "AI alone", "ai_verified": "AI + verification",
              "ai_verified_second_opinion": "+ second opinion (cost rule)",
-             "full_policy": "+ mandatory review rules"}
+             "full_policy": "+ mandatory review rules (final)"}
     for k, label in names.items():
         s, b = r[k], r[k]["silent_errors_by_kind"]
         lo, hi = s["sent_to_review_ci95"]
@@ -288,10 +293,14 @@ def markdown(r: dict) -> str:
     L += ["", "*Silent error: a ticket with a wrong priority, team or warranty status that is not sent to a person.* "
           f"*Cost: reviews done + price of the silent errors (policy in config/review_policy.csv); "
           f"reviewing everything costs {r['review_everything_cost']:g}.*",
+          "", "**Work per ticket with the final setup:** "
+          + " · ".join(f"{k.replace('_', ' ')} {pct(v)}" for k, v in r["tickets_by_work"].items())
+          + " (quick confirm: only the second opinion asks for a look at category and impact; full review: "
+          "information missing, data that does not match the ERP, an identifier the AI invented, or a mandatory rule).",
           "", f"Mandatory rules that fired: {r['mandatory_rules_fired'] or 'none'}."
-          + (f" If the AI had read every email right, the policy would still send "
-             f"{pct(r['perfect_reader_sent_to_review'])} of tickets to a person (the classifier's own doubt "
-             "plus the mandatory rules)." if "perfect_reader_sent_to_review" in r else ""),
+          + (f" If the AI read every email right, {pct(r['perfect_reader_sent_to_review'])} of tickets would still "
+             "need a person (missing information, data that does not match the ERP, mandatory rules)."
+             if "perfect_reader_sent_to_review" in r else ""),
           "", "## Invented identifiers\n",
           f"The AI returned **{r['identifiers_invented_by_ai']}** serial numbers, models, phones or order references "
           f"that do not appear in the email. Without verification all of them reach the rules; with it, none do.", "",

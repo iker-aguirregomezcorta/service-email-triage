@@ -14,25 +14,53 @@ A working prototype that turns customer service emails, in English, Spanish or B
 
 A service desk receives emails like *"our power unit tripped and won't restart, line 3 is down"*. For each one, someone has to find the serial number, check the warranty in the ERP, judge how urgent it is, route it to the right team, ask the customer for what is missing, and look up what the technician should check first. It is slow, it depends on who reads the email, and mistakes are expensive: a line-down customer waiting a day, or a free repair promised on a unit that is out of warranty.
 
-Generative AI is good at reading messy emails in any language, but it also **invents** serial numbers and models and misreads urgency. This project shows how to use it **safely**: the AI never decides, every value it returns is checked, a second model flags disagreements, and everything is measured.
+Generative AI is good at reading messy emails in any language, but it also **invents** serial numbers and models and misreads urgency. This project shows how to use it **safely**: the AI never decides, every value it returns is checked, a second model flags disagreements, and everything is measured. The goal is not to remove the person but to remove the triage work: the agent approves a ticket that is already built, instead of building it.
 
 ## Results
 
-Measured on 100 test emails the models never saw (wordings and subject lines included), with a small open model that runs on a laptop CPU. 95% bootstrap intervals in brackets. Full report: [`reports/results.md`](reports/results.md).
+**What it saves.** Without the system, an agent handles each email in six steps: read it, find the serial number, check the warranty in the ERP, decide priority and team, look up the manual, and write the reply. With it, every email arrives as a ready ticket: fields extracted and checked, ERP facts, warranty, priority, team, response time, manual pages and a draft reply. **A person always approves before anything reaches the customer.** What the system decides is how closely they need to look.
+
+Measured on 100 test emails the models never saw (wordings and subject lines included), with two open models that run on the company's own hardware: a deliberately small one on a laptop CPU (Qwen2.5-1.5B-Instruct, the worst realistic case) and a mid-size one through Ollama on a consumer GPU (Qwen2.5-7B-Instruct). Everything else is identical. 95% bootstrap intervals in brackets. Full reports: [1.5B](reports/results.md), [7B](reports/results-qwen2.5-7b.md).
+
+| How closely a person looks | 1.5B reader | 7B reader | Perfect reader | What they do |
+|---|---|---|---|---|
+| Not at all | 2% | 7% | n/a | Approve the draft |
+| **Quick confirm** | 30% | **49%** | n/a | Check two highlighted fields (category and impact), then approve |
+| Full review | 68% | **44%** | 28% | Information is missing, data does not match the ERP, the AI returned an identifier that is not in the email, or a mandatory rule applies (priority customer, safety, warranty edge...). The reason is shown on the ticket |
+
+A better reader moves tickets from full review to a quick confirm: with the 7B model full reviews fall from 68% to 44%. The floor is 28%: **even a perfect reader** leaves these tickets to a person, because the email itself needs a human decision (counted by running the pipeline on the correct labels of the 100 test emails):
+
+| Why a person must look, even if the AI reads everything right | Tickets |
+|---|---|
+| Not a service request (a factory visit, a general question): no category fits | 11 |
+| The serial number is not in the ERP (probably a typo by the customer) | 6 |
+| The serial number belongs to a different customer in the ERP | 3 |
+| Warranty ends or ended within 30 days: the failure date decides | 4 |
+| Priority customer | 3 |
+| Safety words (a burning smell) | 1 |
+| **Total** | **28** |
+
+**Safety does not depend on the model; the work saved grows with it.**
+
+| AI reader | Production impact read right | Invented identifiers | Decisions right before any review | Reading time per email |
+|---|---|---|---|---|
+| Qwen2.5-1.5B, laptop CPU | 42% | 52 | 42% | 25 s |
+| Qwen2.5-7B, Ollama on a consumer RTX GPU | **86%** | **1** | **63%** | 5.5 s |
+
+**Safety, compared with letting the AI run unchecked.** A silent error is a wrong priority, team or warranty that nobody is asked to check.
 
 | | AI alone | + verification | + second opinion and review policy |
 |---|---|---|---|
-| **Silent errors** (wrong priority, team or warranty, and nobody is asked to check) | 37 [27-46] | 22 [14-30] | **0** [0-0] |
-| of which priority too **low** | 1 | 0 | 0 |
-| Tickets sent to a person | 35% | 66% | 98% |
-| **Total cost**, in reviews (reviews done + price of unchecked mistakes) | 247 | 159 | **98** |
-| Invented identifiers that reach the decisions | 52 | 0 | 0 |
+| **Silent errors**, 1.5B reader | 37 [27-46] | 22 [14-30] | **0** [0-0] |
+| **Silent errors**, 7B reader | 19 [12-27] | 19 [12-27] | **0** [0-0] |
+| of which priority too **low** (1.5B / 7B) | 1 / 1 | 0 / 1 | 0 / 0 |
+| Invented identifiers that reach the decisions (1.5B / 7B) | 52 / 1 | 0 / 0 | 0 / 0 |
 
-- The AI (Qwen2.5-1.5B-Instruct, local) **invented 52** serial numbers, models, phones or order references in 100 emails. Verification stops all of them.
-- The review policy (below) removes every silent error, and costs less than both the unchecked pipeline (159) and reviewing everything by hand (100). With this small reader and 150 training emails it sends almost every ticket to a person, and that is the correct answer. A small reader is not good enough to automate, and the policy shows it in numbers.
+- The small AI **invented 52** serial numbers, models, phones or order references in 100 emails, the 7B only 1. Verification stops all of them before they reach a decision.
+- Even with the better reader, 19 tickets would go out wrong if nobody checked. That is why the review policy stays, whatever the model.
 - **Second-opinion classifier**, issue category: TF-IDF + logistic regression **36%** → frozen multilingual embeddings **50%** → **fine-tuned e5 62% ± 8** (mean of 5 seeds; selected model 66% [57-75], 64% with the subject removed). Details and caveats in the [model card](MODEL_CARD.md).
 - **Manual search**: the right troubleshooting section is in the top 3 for **87%** of technical emails, including Basque and Spanish emails searching English manuals.
-- **Latency** per email on a laptop CPU: reading 25 s (the 1.5B model), everything else under 1.1 s ([`reports/latency.md`](reports/latency.md)).
+- **Latency** per email: reading 25 s with the 1.5B model on a laptop CPU, 5.5 s with the 7B on a consumer GPU; everything else under 1.1 s on the CPU ([`reports/latency.md`](reports/latency.md)).
 
 *An earlier version scored 83% on category. The subject lines were giving the answer away (for example "Spare parts quote"). Subjects are now generic half of the time and held out of training, and validation uses unseen wordings. The honest score is 62%. The subject is still read, as it carries real information; it just no longer gives the answer away (64% with the body alone).*
 
@@ -66,7 +94,12 @@ The costs are business parameters in [`config/review_policy.csv`](config/review_
 
 The 30-day, 3-in-90 and priority-customer defaults are reasonable starting points, not industry standards. They are written as parameters so that the service manager can agree on them.
 
-**What would let it automate more:** the policy would still review 84% of tickets even if the AI read every email perfectly. Most of that comes from the classifier's own doubt (62% accuracy on 150 training emails). So the levers are more labelled tickets for the classifier, then a larger reader (for example `qwen2.5:7b` through Ollama, one line in `config.json`). `python -m evaluation.evaluate` measures each change, and the policy automates more as the probabilities improve.
+**What would let it automate more**, in order of impact:
+1. **A larger reader**, now measured: `qwen2.5:7b` through Ollama (one line in `config.json`) cut full reviews from 68% to 44%. A larger or API model would close more of the gap to the 28% floor; `evaluation/evaluate.py` measures it on the same 100 emails.
+2. **More labelled tickets for the classifier.** In production every corrected ticket is a new label. A more confident classifier turns quick confirms into automatic tickets.
+3. **Trust two readers that agree.** When the AI and the classifier give the same answer, the chance that both are wrong is lower than the classifier's doubt suggests. Measure that rate on held-out tickets, then let agreeing tickets skip the quick confirm when the measured cost is below one review. Not built here.
+
+`python -m evaluation.evaluate` measures each change.
 
 ## How it works
 
@@ -145,6 +178,9 @@ docker build -t triage-ml --build-arg ML=1 . && docker run -p 8000:8000 triage-m
 ```bash
 python -m evaluation.run_llm --provider transformers   # AI reads the 100 test emails (cached in reports/llm/)
 python -m evaluation.evaluate                          # scores it, writes reports/results.md, logs to MLflow
+# any other reader, e.g. through Ollama:
+python -m evaluation.run_llm --provider ollama --model qwen2.5:7b --name qwen2.5-7b
+python -m evaluation.evaluate --llm qwen2.5-7b         # writes reports/results-qwen2.5-7b.md
 mlflow ui --backend-store-uri sqlite:///mlflow.db      # browse every run
 ```
 
@@ -222,7 +258,7 @@ The code is built for this step: the AI provider, the ERP queries and the review
 
 ## Limitations
 
-- With a small reader and 150 training emails, almost every ticket goes to a person (98%). The system is safe, but it does not yet save review work; see *What would let it automate more*.
+- With the small reader, only 2% of tickets need no look at all: the system saves the triage work, not the approval. See *What would let it automate more*.
 - The data is synthetic. Real emails are messier; the evaluation pipeline is ready for a labelled sample of them.
 - The Basque emails score highest (83% category, 18 test emails), probably because their phrases were written for this project and are more regular than real Basque mail. They would benefit from review by a native speaker.
 - Category calibration did not transfer well to the test set (calibration error 0.18 before, 0.21 after). The sensitivity analysis shows the policy's conclusion holds anyway. More validation data would fix it. Conformal risk control (Angelopoulos et al. 2024) is the next step for a guarantee on the error rate.
@@ -232,6 +268,6 @@ The code is built for this step: the AI provider, the ERP queries and the review
 
 ## About
 
-Built as a portfolio project, with generative AI as a coding assistant. MIT licence. Models used: Qwen2.5-1.5B-Instruct (Apache 2.0) and multilingual-e5-small (MIT), from the Hugging Face Hub.
+Built as a portfolio project, with generative AI as a coding assistant. MIT licence. Models used: Qwen2.5-1.5B-Instruct and Qwen2.5-7B-Instruct (both Apache 2.0) and multilingual-e5-small (MIT), from the Hugging Face Hub.
 
 **References:** Chow, *On optimum recognition error and reject tradeoff*, IEEE Trans. Inf. Theory 16(1), 1970 · Elkan, *The foundations of cost-sensitive learning*, IJCAI 2001 · Guo et al., *On calibration of modern neural networks*, ICML 2017 · Geifman & El-Yaniv, *Selective classification for deep neural networks*, NeurIPS 2017 · Mozannar & Sontag, *Consistent estimators for learning to defer to an expert*, ICML 2020 · Angelopoulos et al., *Conformal risk control*, ICLR 2024 · Shao et al., *Efficient ticket routing by resolution sequence mining*, KDD 2008.
