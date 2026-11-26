@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.DS_Store
+build/
+dist/
+*.spec
+# generated at runtime
+output/
+mlflow.db
+mlruns/
+mlartifacts/
+# fine-tuned model (~470 MB): rebuild with python -m evaluation.train_classifier
+models/
